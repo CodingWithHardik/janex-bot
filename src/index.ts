@@ -19,6 +19,17 @@ const app = new App({
     }
   });
 
+  app.message(/^(hi|hello|hey)\b/i, async ({ message, say }) => {
+    if (
+      message.subtype === undefined ||
+      message.subtype === "bot_message" ||
+      message.subtype === "file_share" ||
+      message.subtype === "thread_broadcast"
+    ) {
+      await say(`Hello :wave: <@${message.user}>`);
+    }
+  });
+
   await app.start(process.env.PORT || 3000);
   app.logger.info("Slack bot started");
 })();
