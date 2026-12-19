@@ -7,6 +7,12 @@ const app = new App({
 });
 
 (async () => {
+  app.event("member_joined_channel", async ({ event, say }) => {
+    if (event.channel === process.env.CHANNEL_ID) {
+      await say(`Member Joined :) <@${event.user}>`);
+    }
+  });
+
   await app.start(process.env.PORT || 3000);
   app.logger.info("Slack bot started");
 })();
